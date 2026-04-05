@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Vision AI - Landing Zone Detection</title>
+    <!-- Google Fonts: Inter for a very modern, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    
+    <!-- Background Elements for Glassmorphism Context -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="container">
+        
+        <header class="header">
+            <div class="logo-area">
+                <svg class="drone-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12L8 8M4 12L8 16M4 12H11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 12L16 8M20 12L16 16M20 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 4L8 8M12 4L16 8M12 4V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 20L8 16M12 20L16 16M12 20V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>DroneVision<span class="highlight">AI</span></h1>
+            </div>
+            <p class="subtitle">Advanced Semantic Segmention & Landing Zone Detection</p>
+        </header>
+
+        <main class="main-content">
+            
+            <section class="upload-section glass-panel">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Upload Drone Image</h3>
+                        <p>Drag and drop or click to browse</p>
+                        <span class="file-info" id="fileInfo">Supports JPEG, PNG</span>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <div class="action-area">
+                    <button class="btn btn-primary" id="analyzeBtn" disabled>
+                        <span>Analyze Terrain</span>
+                        <div class="loader-spinner" id="btnLoader" style="display: none;"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2 class="section-title">Analysis Results</h2>
+                
+                <div class="results-grid">
+                    <!-- Original Image -->
+                    <div class="result-card glass-panel" style="--animation-order: 1;">
+                        <div class="card-header">
+                            <div class="status-indicator"></div>
+                            <h3>Original Input</h3>
+                        </div>
+                        <div class="image-container">
+                            <img id="resOriginal" src="" alt="Original Image">
+                        </div>
+                    </div>
+
+                    <!-- Semantic Segmentation -->
+                    <div class="result-card glass-panel" style="--animation-order: 2;">
+                        <div class="card-header">
+                            <div class="status-indicator semantic-indicator"></div>
+                            <h3>Semantic Mask</h3>
+                        </div>
+                        <div class="image-container">
+                            <img id="resSemantic" src="" alt="Semantic Segmentation">
+                        </div>
+                        <div class="legend">
+                            <span class="legend-item"><span class="color-box custom-paved"></span> Paved</span>
+                            <span class="legend-item"><span class="color-box custom-dirt"></span> Dirt</span>
+                            <span class="legend-item"><span class="color-box custom-grass"></span> Grass</span>
+                            <span class="legend-item"><span class="color-box custom-gravel"></span> Gravel</span>
+                        </div>
+                    </div>
+
+                    <!-- Landing Zone -->
+                    <div class="result-card glass-panel highlight-card" style="--animation-order: 3;">
+                        <div class="card-header">
+                            <div class="status-indicator landing-indicator"></div>
+                            <h3>Optimal Landing Zone</h3>
+                        </div>
+                        <div class="image-container">
+                            <img id="resLanding" src="" alt="Landing Zone Detection">
+                        </div>
+                        <div class="card-footer">
+                            <p class="insight-text"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Safest region identified and centroid calculated.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+        
+        <footer>
+            <p>Powered by DeepLabV3+ and PyTorch</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

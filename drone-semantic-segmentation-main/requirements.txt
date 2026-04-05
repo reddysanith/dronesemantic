@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+segmentation-models-pytorch
+torch
+torchvision
+Pillow
+numpy
+opencv-python
